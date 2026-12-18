@@ -1,30 +1,119 @@
-# Lantern Hollow (Unity)
-2D platformer. Unity 6 (6000.6), C# 9.
+# Make a Pizza! (Unity)
 
-## Commands (through the Coplay MCP tools)
-- Compile check: read_console. 0 errors, 0 warnings.
-- Test: run_tests (EditMode), then get_test_job until it finishes.
-  Activate the testing group first: manage_tools, action activate, group testing.
-- Never run Unity from the command line (no -batchmode) and never use dotnet.
-  The Editor is already open: use the MCP tools.
-- Play: a human presses Play
+A simple 2D pizza-making game inspired by Good Pizza, Great Pizza. The player selects ingredients, places them on a pizza, completes an order and receives a completion screen.
 
-## Map
-- Assets/Scripts/Tuning.cs        all game numbers (Unity units and seconds, Y points up)
-- Assets/Scripts/                 game code (assembly LanternHollow)
-- Assets/Tests/EditMode/          NUnit tests (assembly LanternHollow.Tests.EditMode)
-- Assets/Scenes/Main.unity        the level
+## Project Context
 
-## Rules
-- All game numbers live in Assets/Scripts/Tuning.cs.
-- Never edit a test to make it pass.
-- Keep changes small. Touch only files named
-  in the task. Ask before adding a package.
-- Unity compiles C# 9. Use block namespaces (namespace LanternHollow { }), never namespace LanternHollow;. Copy the style of Tuning.cs.
-- After every change: read_console, then run the EditMode tests.
-- If the same Console error appears after two fixes, stop and report it.
-- Never delete assets or scenes. Keep every .meta file next to its asset.
-- Do not run git commit: a human commits.
+- Game: Make a Pizza!
+- Engine: Unity 6 (6000.6.7f1).
+- Language: C#.
+- Type: 2D game using URP.
+- Input: Unity Input System.
+- Namespace: `LanternHollow`.
 
-## Not now
-No menus, no save system, no multiplayer.
+## Game Structure
+
+### Main Menu
+- Displays the game title: Make a Pizza!
+- Play button loads the `Gameplay` scene.
+- Quit button closes the application.
+
+### Gameplay
+- The player starts with a plain pizza dough.
+- Five available ingredients:
+  - Tomato Sauce
+  - Cheese
+  - Olives
+  - Mushrooms
+  - Pepperoni
+- The player selects an ingredient using its UI button.
+- The selected ingredient is highlighted with a black outline.
+- Clicking the pizza places the selected ingredient onto it.
+- Ingredients are displayed as separate UI Image objects.
+
+### Task System
+- The required ingredients are Tomato Sauce, Cheese and Olives.
+- Each required ingredient has its own checkmark in the Task Area Panel.
+- A checkmark appears when at least one instance of its ingredient is placed on the pizza.
+- Checkmarks update immediately after ingredient placement and Undo.
+- A checkmark disappears only when no instances of that ingredient remain.
+- The Done button becomes available when all required ingredients are present.
+
+### Undo System
+- The Undo button removes the most recently placed ingredient objects according to the existing Undo implementation.
+- Task checkmarks must update immediately after Undo.
+- Do not change the existing Undo behaviour unless explicitly requested.
+
+### Completion
+- Clicking Done starts the pizza peel animation.
+- The pizza and its placed ingredients move together with the peel.
+- After the animation, the Well Done screen appears.
+- The Retry button loads the `MainMenu` scene.
+
+## Project Structure
+
+- `Assets/Scripts/` — C# game scripts.
+- `Assets/Scenes/MainMenu.unity` — Main menu scene.
+- `Assets/Scenes/Gameplay.unity` — Main gameplay scene.
+- `Assets/` — UI, images, sprites and other game assets.
+
+Always inspect the actual project structure before assuming a file or scene exists.
+
+## Rules for the Coding Agent
+
+- Understand the existing project before making changes.
+- Keep the implementation simple and beginner-friendly.
+- Make small, focused changes.
+- Only modify files directly related to the requested task.
+- Do not rewrite working systems unnecessarily.
+- Do not change the existing gameplay mechanics without permission.
+- Preserve the current Unity hierarchy and Inspector references unless a change is required and approved.
+- Do not rename existing GameObjects, scripts, scenes or assets without permission.
+- Do not create duplicate scripts or classes.
+- Use block namespaces, for example:
+
+  `namespace LanternHollow { }`
+
+- Follow the existing coding style.
+- Use clear and consistent GameObject names.
+- Ensure placed ingredient objects receive the correct names, regardless of whether a prefab is used.
+- Keep Inspector references working.
+- Do not add packages or external dependencies without asking first.
+- Do not delete assets, scenes or `.meta` files.
+- Do not assume a change worked without checking it in Unity.
+
+## Testing and Verification
+
+After every code change:
+
+1. Check the Unity Console for compilation errors.
+2. Run relevant EditMode tests if available.
+3. Inspect the affected GameObjects and Inspector references.
+4. Verify the requested behaviour in Play Mode when necessary.
+
+Never modify or remove tests just to make them pass.
+
+If the same error remains after two attempted fixes, stop and report the problem instead of repeatedly changing code.
+
+Do not run Unity from the command line or use `-batchmode` or `dotnet`.
+
+The Unity Editor is already open. A human must press Play to test the game.
+
+## Git Rules
+
+- Do not run `git commit`.
+- A human handles commits.
+- Keep changes organised and limited to the requested task.
+
+## Not Now
+
+Unless explicitly requested, do not add:
+
+- Customer dialogue or customer ordering systems.
+- Multiplayer.
+- Save systems.
+- New levels.
+- Audio systems.
+- Unrequested gameplay mechanics.
+
+The priority is to maintain the existing Make a Pizza! gameplay, keep the code understandable and make sure every requested change works correctly.
